@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+  />
+  <meta name="theme-color" content="#09090b" />
+  <title>KENAN AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Sidebar (Conversation History) -->
+    <aside id="sidebar" class="sidebar" aria-label="Chat History">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-emblem" aria-hidden="true">K</div>
+          <div class="brand-text">
+            <span class="brand-name">KENAN <span class="gold-text">AI</span></span>
+            <span class="brand-badge" data-i18n="edition">SIGNATURE EDITION</span>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <button id="newChatBtn" class="new-chat-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        <span data-i18n="newChat">New Chat</span>
+      </button>
+
+      <div class="history-label" data-i18n="history">Conversations</div>
+      <nav id="historyList" class="history-list" aria-label="Saved conversations"></nav>
+
+      <div class="sidebar-footer">
+        <button id="clearHistoryBtn" class="clear-history-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </svg>
+          <span data-i18n="clearAll">Clear History</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <span class="topbar-title">KENAN <span class="gold-text">AI</span></span>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="demoPill" class="demo-pill hidden" data-i18n="demoMode">Demo</span>
+          <button id="langToggleBtn" class="lang-btn" aria-label="Switch language">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span id="langLabel">العربية</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Messages Container -->
+      <section id="messagesContainer" class="messages-container" aria-live="polite">
+        <!-- Empty / Welcome State -->
+        <div id="welcomeScreen" class="welcome-screen">
+          <div class="welcome-emblem">K</div>
+          <h1 class="welcome-title">
+            <span data-i18n="welcomeTitle">Welcome to</span>
+            <span class="gold-gradient-text">KENAN AI</span>
+          </h1>
+          <p class="welcome-subtitle" data-i18n="welcomeSubtitle">
+            Your executive bilingual AI companion. Ask anything in English or Arabic.
+          </p>
+
+          <div id="promptGrid" class="prompt-grid"></div>
+        </div>
+
+        <!-- Messages List -->
+        <div id="messagesList" class="messages-list"></div>
+      </section>
+
+      <!-- Message Composer -->
+      <footer class="composer-wrapper">
+        <form id="chatForm" class="composer-box">
+          <textarea
+            id="messageInput"
+            rows="1"
+            maxlength="8000"
+            data-i18n-placeholder="inputPlaceholder"
+            placeholder="Message KENAN AI..."
+            autocomplete="off"
+          ></textarea>
+
+          <button id="sendBtn" type="submit" class="send-btn" aria-label="Send message">
+            <svg id="sendIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 2L11 13" />
+              <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+            </svg>
+            <svg id="stopIcon" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+            </svg>
+          </button>
+        </form>
+        <p class="disclaimer" data-i18n="disclaimer">
+          KENAN AI can make mistakes. Verify important information.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
